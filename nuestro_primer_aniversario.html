@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Primer Aniversario</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Lora & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              950: '#190B28',
+              900: '#27113D',
+              800: '#3C1B5C',
+              700: '#552980',
+              600: '#703BA3',
+              200: '#E5D4F5',
+              100: '#F4ECFC',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F9F4EB',
+              200: '#F1E7D5',
+            },
+            gold: {
+              300: '#EAD08B',
+              400: '#D9B65A',
+              500: '#C59B38',
+              600: '#A37C23',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            lora: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'float-delayed': 'float 9s ease-in-out 2s infinite',
+            'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+            'sway': 'sway 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: 0.75, transform: 'scale(1)' },
+              '50%': { opacity: 1, transform: 'scale(1.04)' },
+            },
+            sway: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para texturas, carta interactiva y partículas */
+    body {
+      background-color: #FDFBF7;
+      color: #27113D;
+      overflow-x: hidden;
+    }
+
+    /* Fondo sutil con textura orgánica y degradados románticos */
+    .hero-gradient {
+      background: radial-gradient(circle at 20% 20%, rgba(112, 59, 163, 0.14) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(217, 182, 90, 0.16) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 85%, rgba(60, 27, 92, 0.10) 0%, transparent 55%),
+                  linear-gradient(180deg, #FDFBF7 0%, #F9F4EB 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 182, 90, 0.35);
+    }
+
+    /* Polaroid estilo editorial */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 14px 14px 38px 14px;
+      box-shadow: 0 14px 35px -8px rgba(39, 17, 61, 0.14), 0 4px 12px -2px rgba(39, 17, 61, 0.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 22px 45px -10px rgba(39, 17, 61, 0.22), 0 8px 20px -4px rgba(197, 155, 56, 0.2);
+      z-index: 20;
+    }
+
+    /* Sobre de carta interactivo */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s 0.35s;
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    .letter-paper {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    /* Barra de desplazamiento elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F4EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B89AD4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #703BA3;
+    }
+
+    /* Canvas de lluvia de flores y corazones */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-plum-200 selection:text-plum-950">
+
+  <!-- Canvas flotante para confeti, tulipanes y corazones -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Notificación Toast (sin alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="bg-plum-900 text-cream-50 px-5 py-3 rounded-full shadow-xl border border-gold-400/40 text-sm font-medium flex items-center gap-2.5">
+      <span class="text-gold-300">✦</span>
+      <span id="toast-msg">Cambios guardados</span>
+    </div>
+  </div>
+
+  <!-- Barra superior flotante minimalista -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 py-3 sm:px-8 flex items-center justify-between pointer-events-none">
+    <!-- Botón Reproductor de Música -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="music-toggle" onclick="toggleMusic()" class="glass-card px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2.5 text-plum-900 text-xs sm:text-sm font-medium group">
+        <span id="music-icon" class="w-6 h-6 rounded-full bg-plum-800 text-gold-300 flex items-center justify-center transition-transform group-hover:scale-110">
+          <!-- Icono Play -->
+          <svg id="icon-play" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </span>
+        <span id="music-label" class="hidden sm:inline">Melodía Romántica</span>
+        <span id="music-bars" class="hidden items-end gap-0.5 h-3">
+          <span class="w-0.5 bg-gold-500 h-2 animate-pulse"></span>
+          <span class="w-0.5 bg-plum-700 h-3 animate-bounce"></span>
+          <span class="w-0.5 bg-gold-500 h-1.5 animate-pulse"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Botón Discreto de Personalización / Edición -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button onclick="openEditor()" title="Personalizar página" class="glass-card px-3.5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-plum-900 text-xs sm:text-sm font-medium hover:bg-white">
+        <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+        <span>Personalizar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. HERO SECTION / PANTALLA DE BIENVENIDA
+  ========================================================== -->
+  <section class="relative min-h-screen hero-gradient flex flex-col items-center justify-center px-4 sm:px-8 pt-20 pb-16 overflow-hidden">
+    
+    <!-- Decoraciones Florales SVG Flotantes (Tulipanes y Gerberas en tonos morados, lilas y cálidos) -->
+    <!-- Tulipán Superior Izquierdo -->
+    <div class="absolute -top-6 -left-6 sm:top-8 sm:left-8 w-36 sm:w-56 opacity-85 pointer-events-none animate-float-slow">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 110 C98 155, 92 185, 88 215" stroke="#5B7A5E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M95 165 C65 150, 48 125, 58 105 C75 120, 88 140, 95 165Z" fill="#739476" opacity="0.85"/>
+        <!-- Pétalos Tulipán Morado y Lila -->
+        <path d="M100 30 C72 52, 65 92, 100 115 C135 92, 128 52, 100 30Z" fill="#703BA3"/>
+        <path d="M72 44 C52 68, 60 105, 100 115 C85 88, 82 62, 72 44Z" fill="#9D6BCE"/>
+        <path d="M128 44 C148 68, 140 105, 100 115 C115 88, 118 62, 128 44Z" fill="#552980"/>
+        <path d="M100 38 C86 65, 88 95, 100 115 C112 95, 114 65, 100 38Z" fill="#B98CE3" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- Gerbera Cálida / Lila Superior Derecha -->
+    <div class="absolute -top-4 -right-8 sm:top-10 sm:right-10 w-40 sm:w-60 opacity-85 pointer-events-none animate-float-delayed">
+      <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(110, 110)">
+          <!-- Pétalos externos Gerbera -->
+          <g fill="#C896E8" opacity="0.8">
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(30)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(150)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(210)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(300)"/>
+            <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(330)"/>
+          </g>
+          <!-- Pétalos internos cálidos -->
+          <g fill="#E8B89A" opacity="0.85">
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(15)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(45)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(75)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(105)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(135)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(165)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(195)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(225)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(255)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(285)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(315)"/>
+            <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(345)"/>
+          </g>
+          <!-- Centro dorado/ciruela -->
+          <circle cx="0" cy="0" r="20" fill="#3C1B5C"/>
+          <circle cx="0" cy="0" r="12" fill="#D9B65A"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Ramo sutil inferior izquierdo -->
+    <div class="hidden md:block absolute bottom-6 left-10 w-44 opacity-80 pointer-events-none animate-sway">
+      <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M90 95 L90 175" stroke="#5B7A5E" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M90 140 C118 128, 130 105, 118 90 C104 102, 95 120, 90 140Z" fill="#739476"/>
+        <path d="M90 25 C66 44, 62 78, 90 98 C118 78, 114 44, 90 25Z" fill="#8C52C4"/>
+        <path d="M67 38 C50 58, 56 88, 90 98 C78 75, 76 54, 67 38Z" fill="#B583E6"/>
+        <path d="M113 38 C130 58, 124 88, 90 98 C102 75, 104 54, 113 38Z" fill="#552980"/>
+      </svg>
+    </div>
+
+    <!-- Contenido Central del Hero -->
+    <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-plum-100/90 border border-gold-400/40 text-plum-800 text-xs sm:text-sm font-medium tracking-widest uppercase shadow-sm">
+        <span class="text-gold-600">✦</span>
+        <span id="display-badge">365 Días de Amor</span>
+        <span class="text-gold-600">✦</span>
+      </div>
+
+      <h1 id="display-hero-title" class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold text-plum-950 leading-tight tracking-tight">
+        Feliz Primer Aniversario
+      </h1>
+
+      <p id="display-couple-names" class="font-serif italic text-2xl sm:text-4xl text-plum-700">
+        Sofía &amp; Mateo
+      </p>
+
+      <div class="flex items-center justify-center gap-3 text-gold-600">
+        <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold-400"></span>
+        <span id="display-start-date-text" class="font-lora text-sm sm:text-base tracking-wide text-plum-800">
+          Desde el 6 de Diciembre, 2025
+        </span>
+        <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
+      </div>
+
+      <p id="display-hero-subtitle" class="font-lora text-base sm:text-lg text-plum-900/80 max-w-xl mx-auto leading-relaxed pt-2">
+        Un año lleno de risas compartidas, miradas cómplices y momentos que se convirtieron en mis recuerdos favoritos.
+      </p>
+
+      <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
+        <a href="#contador" class="px-7 py-3.5 rounded-full bg-plum-900 text-cream-50 font-medium text-sm sm:text-base shadow-lg shadow-plum-900/20 hover:bg-plum-800 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+          <span>Descubrir nuestra historia</span>
+          <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CONTADOR EN TIEMPO REAL ("Llevamos juntos...")
+  ========================================================== -->
+  <section id="contador" class="py-20 sm:py-28 px-4 sm:px-8 bg-cream-100/70 border-y border-gold-400/20 relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Cada segundo cuenta</span>
+      <h2 class="font-serif text-3xl sm:text-5xl text-plum-950 mt-2 mb-4">Llevamos juntos...</h2>
+      <p class="font-lora text-plum-800/80 text-sm sm:text-base max-w-lg mx-auto mb-12">
+        El tiempo pasa volando cuando estoy contigo, pero cada instante a tu lado se queda grabado para siempre.
+      </p>
+
+      <!-- Tarjetas de Tiempo -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm border border-gold-400/30 flex flex-col items-center justify-center">
+          <span id="count-days" class="font-serif text-4xl sm:text-6xl font-bold text-plum-900 tabular-nums">365</span>
+          <span class="text-xs sm:text-sm uppercase tracking-widest text-gold-600 font-semibold mt-2">Días</span>
+        </div>
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm border border-gold-400/30 flex flex-col items-center justify-center">
+          <span id="count-hours" class="font-serif text-4xl sm:text-6xl font-bold text-plum-900 tabular-nums">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-widest text-gold-600 font-semibold mt-2">Horas</span>
+        </div>
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm border border-gold-400/30 flex flex-col items-center justify-center">
+          <span id="count-minutes" class="font-serif text-4xl sm:text-6xl font-bold text-plum-900 tabular-nums">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-widest text-gold-600 font-semibold mt-2">Minutos</span>
+        </div>
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm border border-gold-400/30 flex flex-col items-center justify-center">
+          <span id="count-seconds" class="font-serif text-4xl sm:text-6xl font-bold text-plum-700 tabular-nums">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-widest text-gold-600 font-semibold mt-2">Segundos</span>
+        </div>
+      </div>
+
+      <p class="mt-8 text-xs sm:text-sm text-plum-800/70 font-lora italic">
+        ...y contando cada nuevo amanecer a tu lado.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. LÍNEA DEL TIEMPO / GALERÍA DE RECUERDOS ("Nuestros Momentos")
+  ========================================================== -->
+  <section id="momentos" class="py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Álbum de Recuerdos</span>
+      <h2 class="font-serif text-3xl sm:text-5xl text-plum-950 mt-2 mb-4">Nuestros Momentos</h2>
+      <p class="font-lora text-plum-800/80 text-sm sm:text-base">
+        Pequeñas postales de este primer capítulo juntos. Puedes cambiar cualquier foto directamente haciendo clic sobre ella o desde el botón de personalizar.
+      </p>
+    </div>
+
+    <!-- Grid de Polaroids -->
+    <div id="moments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-start">
+      <!-- Las tarjetas se renderizan dinámicamente con JS para permitir edición fluida -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CARTA DE ANIVERSARIO INTERACTIVA Y BOTÓN SORPRESA
+  ========================================================== -->
+  <section id="carta" class="py-20 sm:py-28 px-4 sm:px-8 bg-gradient-to-b from-cream-50 via-plum-100/60 to-cream-100 border-t border-gold-400/20 relative overflow-hidden">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Para ti, con todo mi corazón</span>
+      <h2 class="font-serif text-3xl sm:text-5xl text-plum-950 mt-2 mb-4">Una Carta Para Ti</h2>
+      <p class="font-lora text-plum-800/80 text-sm sm:text-base mb-10">
+        Toca el sobre para abrirlo y leer lo que siento por ti en nuestro primer aniversario.
+      </p>
+
+      <!-- Sobre Interactivo -->
+      <div id="envelope-container" class="envelope-wrapper max-w-xl mx-auto">
+        <!-- Vista Cerrada del Sobre -->
+        <div id="envelope-closed" onclick="openLetter()" class="cursor-pointer group relative mx-auto w-full max-w-md aspect-[16/10] bg-gradient-to-br from-plum-900 via-plum-800 to-plum-950 rounded-2xl shadow-2xl border border-gold-400/40 flex flex-col items-center justify-center p-6 transition-transform duration-500 hover:scale-[1.02]">
+          <!-- Líneas decorativas del sobre -->
+          <div class="absolute inset-3 border border-gold-400/25 rounded-xl pointer-events-none"></div>
+          
+          <!-- Solapa triangular superior -->
+          <svg class="absolute top-0 inset-x-0 w-full h-1/2 text-plum-950/60 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 50">
+            <polygon points="0,0 100,0 50,48" fill="currentColor" />
+            <polyline points="0,0 50,48 100,0" fill="none" stroke="#D9B65A" stroke-width="0.6" stroke-opacity="0.5"/>
+          </svg>
+
+          <!-- Sello de lacre dorado con tulipán/corazón -->
+          <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-gold-600 via-gold-400 to-gold-300 shadow-lg flex items-center justify-center border-2 border-cream-50/40 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-8 h-8 text-plum-950" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+
+          <p class="relative z-10 mt-4 font-serif italic text-cream-50 text-lg sm:text-xl tracking-wide">
+            Toca para abrir tu carta
+          </p>
+          <span class="relative z-10 text-gold-300/80 text-xs mt-1 tracking-widest uppercase">
+            Edición Especial • 1 Año
+          </span>
+        </div>
+
+        <!-- Vista Abierta de la Carta (Papel Editorial) -->
+        <div id="letter-opened" class="hidden text-left bg-cream-50 rounded-3xl p-7 sm:p-12 shadow-2xl border border-gold-400/40 relative">
+          <!-- Botón cerrar carta -->
+          <button onclick="closeLetter()" class="absolute top-5 right-5 text-xs text-plum-700/60 hover:text-plum-900 flex items-center gap-1 px-3 py-1 rounded-full bg-cream-100">
+            <span>Cerrar sobre</span>
+          </button>
+
+          <!-- Detalle floral esquina -->
+          <div class="w-12 h-12 mb-4 text-plum-700">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 10 C20 20, 18 36, 32 46 C46 36, 44 20, 32 10Z" fill="#703BA3"/>
+              <path d="M20 16 C12 26, 15 41, 32 46 C26 35, 25 24, 20 16Z" fill="#9D6BCE"/>
+              <path d="M44 16 C52 26, 49 41, 32 46 C38 35, 39 24, 44 16Z" fill="#552980"/>
+              <path d="M32 46 L32 58" stroke="#5B7A5E" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p id="display-letter-salutation" class="font-serif italic text-2xl sm:text-3xl text-plum-900 mb-6">
+            Mi amor,
+          </p>
+
+          <div id="display-letter-body" class="font-lora text-plum-950/90 text-base sm:text-lg leading-relaxed space-y-4 whitespace-pre-line">
+            Parece increíble que ya haya pasado un año desde que comenzó esta historia juntos. Durante estos 365 días he descubierto que mi lugar favorito en el mundo no es un sitio en el mapa, sino cualquier rincón donde estés tú.
+
+Gracias por tu paciencia, por tu risa contagiosa, por abrazarme en los días difíciles y por celebrar conmigo cada pequeño logro. Cada día a tu lado me confirma lo afortunado que soy de tenerte.
+
+Por este primer año y por todos los que nos faltan por escribir juntos. Te amo muchísimo.
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-gold-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-lora italic text-sm text-plum-700">Con todo mi amor,</p>
+              <p id="display-letter-signature" class="font-serif text-xl sm:text-2xl text-plum-950 font-semibold mt-0.5">
+                Tuyo siempre ♥
+              </p>
+            </div>
+
+            <!-- Botón Final de Sorpresa -->
+            <button onclick="triggerSurprise()" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-plum-900 via-plum-800 to-plum-900 text-gold-300 font-medium text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 border border-gold-400/40">
+              <span>Haz clic para una sorpresa</span>
+              <span class="text-lg">✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón Sorpresa también visible debajo del sobre por si quieren pulsarlo directo -->
+      <div id="external-surprise-btn" class="mt-10">
+        <button onclick="triggerSurprise()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-plum-900 border border-gold-400/50 shadow-md hover:shadow-lg hover:bg-cream-50 transition-all text-sm sm:text-base font-medium">
+          <span>✨</span>
+          <span>Haz clic para una sorpresa</span>
+          <span>🌷</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer minimalista -->
+  <footer class="py-10 px-4 text-center bg-plum-950 text-cream-200/80 text-xs sm:text-sm">
+    <p class="font-serif italic text-base text-gold-300 mb-1" id="footer-names">Sofía &amp; Mateo</p>
+    <p>Hecho con amor para celebrar nuestro primer aniversario • 1 Año Juntos</p>
+  </footer>
+
+  <!-- =========================================================
+       5. MODAL / PANEL DE EDICIÓN Y PERSONALIZACIÓN RÁPIDA
+  ========================================================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-950/70 backdrop-blur-sm">
+    <div class="bg-cream-50 w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-gold-400/40 flex flex-col overflow-hidden">
+      <!-- Cabecera del Modal -->
+      <div class="px-6 py-4 bg-plum-900 text-cream-50 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-semibold">Personalizar Página</h3>
+          <p class="text-xs text-cream-200/80">Edita textos, fecha, música y fotos al instante</p>
+        </div>
+        <button onclick="closeEditor()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-cream-50">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo con Scroll del Formulario -->
+      <div class="p-6 overflow-y-auto space-y-6 text-sm">
+        
+        <!-- Sección 1: Datos Principales -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-lg text-plum-900 border-b border-gold-400/30 pb-1">1. Portada y Fecha de Aniversario</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Título Principal</label>
+              <input id="input-hero-title" type="text" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Sus Nombres</label>
+              <input id="input-couple-names" type="text" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Fecha de Inicio (para el contador)</label>
+              <input id="input-start-date" type="datetime-local" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Texto de Fecha Visible</label>
+              <input id="input-date-label" type="text" placeholder="Ej: Desde el 6 de Diciembre, 2025" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Frase de Bienvenida</label>
+            <textarea id="input-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600"></textarea>
+          </div>
+        </div>
+
+        <!-- Sección 2: Música Personalizada -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-lg text-plum-900 border-b border-gold-400/30 pb-1">2. Música de Fondo</h4>
+          <p class="text-xs text-plum-800/80">Por defecto suena una melodía suave generada automáticamente. Si prefieres, sube su canción especial (MP3/M4A/WAV):</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="cursor-pointer px-4 py-2 rounded-xl bg-plum-100 hover:bg-plum-200 text-plum-900 font-medium text-xs transition">
+              <span>Subir canción desde mi dispositivo</span>
+              <input id="input-audio-file" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+            </label>
+            <button onclick="resetAudioToSynth()" class="px-3 py-2 rounded-xl border border-plum-200 text-xs text-plum-700 hover:bg-white">
+              Usar melodía integrada
+            </button>
+            <span id="audio-file-name" class="text-xs text-gold-600 font-medium">Melodía integrada activa</span>
+          </div>
+        </div>
+
+        <!-- Sección 3: Fotos y Recuerdos -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-gold-400/30 pb-1">
+            <h4 class="font-serif text-lg text-plum-900">3. Nuestros Momentos (Fotos y Textos)</h4>
+            <button onclick="addNewMoment()" class="text-xs px-3 py-1 rounded-full bg-plum-800 text-cream-50 hover:bg-plum-700">+ Añadir foto</button>
+          </div>
+          <div id="editor-moments-list" class="space-y-4">
+            <!-- Inputs dinámicos de momentos -->
+          </div>
+        </div>
+
+        <!-- Sección 4: Carta de Aniversario -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-lg text-plum-900 border-b border-gold-400/30 pb-1">4. Carta de Aniversario</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Saludo</label>
+              <input id="input-letter-salutation" type="text" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Firma</label>
+              <input id="input-letter-signature" type="text" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Mensaje de la Carta</label>
+            <textarea id="input-letter-body" rows="5" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white"></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pie del Modal con botones de Guardar y Exportar HTML -->
+      <div class="px-6 py-4 bg-cream-100 border-t border-gold-400/30 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportStandaloneHTML()" class="px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-plum-950 font-medium text-xs sm:text-sm border border-gold-500/40 flex items-center gap-2 transition" title="Descarga un archivo HTML con todos tus textos y fotos listos para subir a GitHub Pages">
+          <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span>Descargar HTML listo (GitHub Pages)</span>
+        </button>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="resetDefaults()" class="px-3.5 py-2.5 rounded-xl text-xs text-plum-700 hover:bg-white transition">
+            Restaurar
+          </button>
+          <button onclick="saveFromEditor()" class="px-6 py-2.5 rounded-xl bg-plum-900 text-cream-50 font-medium text-xs sm:text-sm hover:bg-plum-800 shadow-md transition">
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input oculto para subir foto directamente al hacer clic en una Polaroid -->
+  <input type="file" id="quick-photo-input" accept="image/*" class="hidden" onchange="handleQuickPhotoChange(event)" />
+  <audio id="custom-audio-player" loop class="hidden"></audio>
+
+  <script>
+    /* =====================================================================
+       ESTADO INICIAL Y CONFIGURACIÓN POR DEFECTO
+       ===================================================================== */
+    // Calculamos una fecha de hace exactamente 1 año por defecto
+    const oneYearAgo = new Date();
+    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+    const defaultISO = oneYearAgo.toISOString().slice(0, 16);
+
+    const DEFAULT_STATE = {
+      heroTitle: "Feliz Primer Aniversario",
+      coupleNames: "Sofía & Mateo",
+      startDate: defaultISO,
+      dateLabel: "365 días desde que dijimos sí",
+      heroSubtitle: "Un año lleno de risas compartidas, miradas cómplices y momentos que se convirtieron en mis recuerdos favoritos.",
+      letterSalutation: "Mi amor,",
+      letterBody: "Parece increíble que ya haya pasado un año desde que comenzó esta historia juntos. Durante estos 365 días he descubierto que mi lugar favorito en el mundo no es un sitio en el mapa, sino cualquier rincón donde estés tú.\n\nGracias por tu paciencia, por tu risa contagiosa, por abrazarme en los días difíciles y por celebrar conmigo cada pequeño logro. Cada día a tu lado me confirma lo afortunado que soy de tenerte.\n\nPor este primer año y por todos los que nos faltan por escribir juntos. Te amo muchísimo.",
+      letterSignature: "Con todo mi corazón, tuyo siempre ♥",
+      moments: [
+        {
+          id: 1,
+          title: "Nuestra Primera Cita",
+          date: "El comienzo de todo",
+          caption: "Ese día los nervios desaparecieron en cuanto te vi sonreír. No quería que terminara nunca.",
+          image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+          rotation: "-2deg"
+        },
+        {
+          id: 2,
+          title: "Atardeceres Contigo",
+          date: "Nuestros paseos",
+          caption: "Cualquier lugar se vuelve mágico cuando vamos de la mano hablando de nuestros sueños.",
+          image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+          rotation: "1.5deg"
+        },
+        {
+          id: 3,
+          title: "Risas Inolvidables",
+          date: "Momentos favoritos",
+          caption: "Por todas esas veces que nos reímos hasta que nos dolió el estómago por cualquier tontería.",
+          image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+          rotation: "-1.5deg"
+        }
+      ]
+    };
+
+    // Estado activo (se carga desde localStorage si existe o desde datos embebidos al exportar)
+    let appState = loadInitialState();
+    let quickPhotoTargetIndex = null;
+
+    function loadInitialState() {
+      // Si el HTML fue exportado con estado embebido, usarlo como prioridad
+      if (window.__EMBEDDED_ANNIVERSARY_STATE__) {
+        return window.__EMBEDDED_ANNIVERSARY_STATE__;
+      }
+      try {
+        const saved = localStorage.getItem('anniversary_v1_state');
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn("No se pudo leer localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem('anniversary_v1_state', JSON.stringify(appState));
+      } catch (e) {
+        showToast("Nota: Fotos muy pesadas pueden no guardarse en caché, usa 'Descargar HTML'");
+      }
+    }
+
+    /* =====================================================================
+       RENDERIZADO DE LA INTERFAZ
+       ===================================================================== */
+    function renderApp() {
+      document.getElementById('display-hero-title').textContent = appState.heroTitle;
+      document.getElementById('display-couple-names').textContent = appState.coupleNames;
+      document.getElementById('footer-names').textContent = appState.coupleNames;
+      document.getElementById('display-start-date-text').textContent = appState.dateLabel;
+      document.getElementById('display-hero-subtitle').textContent = appState.heroSubtitle;
+
+      document.getElementById('display-letter-salutation').textContent = appState.letterSalutation;
+      document.getElementById('display-letter-body').textContent = appState.letterBody;
+      document.getElementById('display-letter-signature').textContent = appState.letterSignature;
+
+      renderMoments();
+    }
+
+    function renderMoments() {
+      const grid = document.getElementById('moments-grid');
+      grid.innerHTML = '';
+
+      appState.moments.forEach((moment, idx) => {
+        const rot = moment.rotation || (idx % 2 === 0 ? '-1.5deg' : '1.5deg');
+        const card = document.createElement('article');
+        card.className = 'polaroid rounded-2xl relative group cursor-pointer';
+        card.style.transform = `rotate(${rot})`;
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-plum-100 mb-4" onclick="triggerQuickPhoto(${idx})" title="Haz clic para cambiar esta foto">
+            <img src="${moment.image}" alt="${escapeHtml(moment.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/3C1B5C/FDFBF7?text=Nuestro+Recuerdo'" />
+            <div class="absolute inset-0 bg-plum-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/90 text-plum-950 text-xs font-medium shadow">
+                📷 Cambiar foto
+              </span>
+            </div>
+          </div>
+          <div class="px-1">
+            <span class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold">${escapeHtml(moment.date)}</span>
+            <h3 class="font-serif text-xl text-plum-950 font-semibold mt-0.5">${escapeHtml(moment.title)}</h3>
+            <p class="font-lora text-sm text-plum-900/80 mt-2 leading-relaxed">${escapeHtml(moment.caption)}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /* =====================================================================
+       CONTADOR EN TIEMPO REAL
+       ===================================================================== */
+    function updateCountdown() {
+      const start = new Date(appState.startDate).getTime();
+      const now = Date.now();
+      let diff = Math.max(0, now - start);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById('count-days').textContent = String(days);
+      document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+
+    /* =====================================================================
+       CARTA INTERACTIVA
+       ===================================================================== */
+    function openLetter() {
+      document.getElementById('envelope-closed').classList.add('hidden');
+      const opened = document.getElementById('letter-opened');
+      opened.classList.remove('hidden');
+      opened.classList.add('animate-fade-in');
+      document.getElementById('external-surprise-btn').classList.add('hidden');
+    }
+
+    function closeLetter() {
+      document.getElementById('letter-opened').classList.add('hidden');
+      document.getElementById('envelope-closed').classList.remove('hidden');
+      document.getElementById('external-surprise-btn').classList.remove('hidden');
+    }
+
+    /* =====================================================================
+       REPRODUCTOR DE MÚSICA (SINTETIZADOR WEB AUDIO + AUDIO PERSONALIZADO)
+       ===================================================================== */
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let useCustomAudio = false;
+
+    // Progresión romántica suave en arpegios (Fmaj7 - Em7 - Dm7 - Cmaj7)
+    const chords = [
+      [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+      [164.81, 196.00, 246.94, 293.66, 392.00], // Em7
+      [146.83, 174.61, 220.00, 261.63, 329.63], // Dm9
+      [130.81, 196.00, 246.94, 293.66, 329.63]  // Cmaj9
+    ];
+    let chordStep = 0;
+    let noteStep = 0;
+
+    function playSoftPianoNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc2.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now); // octava sutil
+
+      const subGain = audioCtx.createGain();
+      subGain.gain.setValueAtTime(0.08, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.065, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+      osc.connect(gain);
+      osc2.connect(subGain);
+      subGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 2.9);
+      osc2.stop(now + 2.9);
+    }
+
+    function toggleMusic() {
+      const customPlayer = document.getElementById('custom-audio-player');
+      if (useCustomAudio && customPlayer.src) {
+        if (isPlaying) {
+          customPlayer.pause();
+          setMusicUI(false);
+        } else {
+          customPlayer.play();
+          setMusicUI(true);
+        }
+        return;
+      }
+
+      if (isPlaying) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+        setMusicUI(false);
+      } else {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        // Tocar primera nota inmediatamente
+        triggerNextArpeggioNote();
+        synthInterval = setInterval(triggerNextArpeggioNote, 650);
+        setMusicUI(true);
+      }
+    }
+
+    function triggerNextArpeggioNote() {
+      const currentChord = chords[chordStep];
+      const freq = currentChord[noteStep];
+      playSoftPianoNote(freq);
+
+      noteStep++;
+      if (noteStep >= currentChord.length) {
+        noteStep = 0;
+        chordStep = (chordStep + 1) % chords.length;
+      }
+    }
+
+    function setMusicUI(playing) {
+      isPlaying = playing;
+      document.getElementById('icon-play').classList.toggle('hidden', playing);
+      document.getElementById('icon-pause').classList.toggle('hidden', !playing);
+      const bars = document.getElementById('music-bars');
+      if (playing) {
+        bars.classList.remove('hidden');
+        bars.classList.add('flex');
+      } else {
+        bars.classList.add('hidden');
+        bars.classList.remove('flex');
+      }
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (isPlaying) toggleMusic();
+
+      const url = URL.createObjectURL(file);
+      const player = document.getElementById('custom-audio-player');
+      player.src = url;
+      useCustomAudio = true;
+      document.getElementById('audio-file-name').textContent = file.name;
+      showToast("Canción cargada. Pulsa play arriba para escucharla");
+    }
+
+    function resetAudioToSynth() {
+      if (isPlaying) toggleMusic();
+      useCustomAudio = false;
+      document.getElementById('custom-audio-player').src = '';
+      document.getElementById('audio-file-name').textContent = 'Melodía integrada activa';
+      showToast("Melodía romántica restaurada");
+    }
+
+    /* =====================================================================
+       LLUVIA DE CORAZONES, TULIPANES Y CONFETI (BOTÓN SORPRESA)
+       ===================================================================== */
+    const canvas = document.getElementById('celebration-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function triggerSurprise() {
+      // Si la música no está sonando, la encendemos suavemente como detalle extra
+      if (!isPlaying) {
+        toggleMusic();
+      }
+
+      const symbols = ['💜', '🌷', '✨', '💛', '🤍', '🌸'];
+      const colors = ['#703BA3', '#B98CE3', '#D9B65A', '#EAD08B', '#3C1B5C'];
+
+      for (let i = 0; i < 85; i++) {
+        const isEmoji = Math.random() > 0.35;
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 250,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2 + Math.random() * 3.8,
+          size: isEmoji ? (18 + Math.random() * 14) : (6 + Math.random() * 7),
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.08,
+          isEmoji,
+          symbol: symbols[Math.floor(Math.random() * symbols.length)],
+          color: colors[Math.floor(Math.random() * colors.length)],
+          opacity: 1
+        });
+      }
+
+      showToast("¡Feliz Primer Aniversario! Te amo infinito 💜");
+
+      if (!animationId) {
+        animateParticles();
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx + Math.sin(p.y * 0.02) * 0.6;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+
+        if (p.y > canvas.height - 100) {
+          p.opacity -= 0.015;
+        }
+
+        if (p.y > canvas.height + 30 || p.opacity <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+
+        if (p.isEmoji) {
+          ctx.font = `${p.size}px serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.symbol, 0, 0);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6, 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(animateParticles);
+      } else {
+        animationId = null;
+      }
+    }
+
+    /* =====================================================================
+       SUBIDA RÁPIDA DE FOTOS (COMPRESIÓN AUTOMÁTICA PARA FLUIDEZ)
+       ===================================================================== */
+    function compressImage(file, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const w = img.width * scale;
+            const h = img.height * scale;
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = w;
+            offCanvas.height = h;
+            const offCtx = offCanvas.getContext('2d');
+            offCtx.drawImage(img, 0, 0, w, h);
+            resolve(offCanvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function triggerQuickPhoto(index) {
+      quickPhotoTargetIndex = index;
+      document.getElementById('quick-photo-input').click();
+    }
+
+    async function handleQuickPhotoChange(e) {
+      const file = e.target.files[0];
+      if (!file || quickPhotoTargetIndex === null) return;
+      const dataUrl = await compressImage(file);
+      appState.moments[quickPhotoTargetIndex].image = dataUrl;
+      saveStateToStorage();
+      renderMoments();
+      showToast("Foto actualizada con éxito");
+      e.target.value = '';
+    }
+
+    /* =====================================================================
+       PANEL DE EDICIÓN / PERSONALIZACIÓN COMPLETO
+       ===================================================================== */
+    function openEditor() {
+      document.getElementById('input-hero-title').value = appState.heroTitle;
+      document.getElementById('input-couple-names').value = appState.coupleNames;
+      document.getElementById('input-start-date').value = appState.startDate;
+      document.getElementById('input-date-label').value = appState.dateLabel;
+      document.getElementById('input-hero-subtitle').value = appState.heroSubtitle;
+
+      document.getElementById('input-letter-salutation').value = appState.letterSalutation;
+      document.getElementById('input-letter-signature').value = appState.letterSignature;
+      document.getElementById('input-letter-body').value = appState.letterBody;
+
+      renderEditorMoments();
+
+      const modal = document.getElementById('editor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditor() {
+      const modal = document.getElementById('editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderEditorMoments() {
+      const list = document.getElementById('editor-moments-list');
+      list.innerHTML = '';
+
+      appState.moments.forEach((m, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-2xl bg-white border border-plum-200 space-y-3';
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-plum-800">Recuerdo #${idx + 1}</span>
+            ${appState.moments.length > 1 ? `<button onclick="removeMoment(${idx})" class="text-xs text-red-500 hover:underline">Eliminar</button>` : ''}
+          </div>
+          <div class="flex items-center gap-3">
+            <img id="preview-moment-img-${idx}" src="${m.image}" class="w-16 h-16 rounded-xl object-cover border border-gold-400/40 shrink-0" />
+            <label class="cursor-pointer px-3 py-2 rounded-xl bg-plum-100 hover:bg-plum-200 text-plum-900 text-xs font-medium">
+              <span>Subir foto</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleEditorPhotoUpload(event, ${idx})" />
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="edit-m-title-${idx}" type="text" value="${escapeHtml(m.title)}" placeholder="Título del momento" class="px-3 py-1.5 rounded-lg border border-plum-200 text-xs" />
+            <input id="edit-m-date-${idx}" type="text" value="${escapeHtml(m.date)}" placeholder="Etiqueta o fecha" class="px-3 py-1.5 rounded-lg border border-plum-200 text-xs" />
+          </div>
+          <textarea id="edit-m-caption-${idx}" rows="2" placeholder="Descripción..." class="w-full px-3 py-1.5 rounded-lg border border-plum-200 text-xs">${escapeHtml(m.caption)}</textarea>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    async function handleEditorPhotoUpload(e, idx) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImage(file);
+      appState.moments[idx].image = dataUrl;
+      document.getElementById(`preview-moment-img-${idx}`).src = dataUrl;
+    }
+
+    function addNewMoment() {
+      syncMomentsFromInputs();
+      appState.moments.push({
+        id: Date.now(),
+        title: "Un Nuevo Recuerdo",
+        date: "Nuestro Primer Año",
+        caption: "Otro momento especial que guardo para siempre en mi corazón.",
+        image: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80",
+        rotation: appState.moments.length % 2 === 0 ? "-1.5deg" : "1.5deg"
+      });
+      renderEditorMoments();
+    }
+
+    function removeMoment(idx) {
+      syncMomentsFromInputs();
+      appState.moments.splice(idx, 1);
+      renderEditorMoments();
+    }
+
+    function syncMomentsFromInputs() {
+      appState.moments.forEach((m, idx) => {
+        const titleEl = document.getElementById(`edit-m-title-${idx}`);
+        const dateEl = document.getElementById(`edit-m-date-${idx}`);
+        const captionEl = document.getElementById(`edit-m-caption-${idx}`);
+        if (titleEl) m.title = titleEl.value;
+        if (dateEl) m.date = dateEl.value;
+        if (captionEl) m.caption = captionEl.value;
+      });
+    }
+
+    function saveFromEditor() {
+      appState.heroTitle = document.getElementById('input-hero-title').value || DEFAULT_STATE.heroTitle;
+      appState.coupleNames = document.getElementById('input-couple-names').value || DEFAULT_STATE.coupleNames;
+      appState.startDate = document.getElementById('input-start-date').value || DEFAULT_STATE.startDate;
+      appState.dateLabel = document.getElementById('input-date-label').value || DEFAULT_STATE.dateLabel;
+      appState.heroSubtitle = document.getElementById('input-hero-subtitle').value || DEFAULT_STATE.heroSubtitle;
+
+      appState.letterSalutation = document.getElementById('input-letter-salutation').value;
+      appState.letterSignature = document.getElementById('input-letter-signature').value;
+      appState.letterBody = document.getElementById('input-letter-body').value;
+
+      syncMomentsFromInputs();
+      saveStateToStorage();
+      renderApp();
+      updateCountdown();
+      closeEditor();
+      showToast("¡Página actualizada y guardada!");
+    }
+
+    function resetDefaults() {
+      localStorage.removeItem('anniversary_v1_state');
+      window.__EMBEDDED_ANNIVERSARY_STATE__ = null;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderApp();
+      updateCountdown();
+      closeEditor();
+      showToast("Valores originales restaurados");
+    }
+
+    /* =====================================================================
+       EXPORTAR HTML AUTÓNOMO LISTO PARA GITHUB PAGES
+       ===================================================================== */
+    function exportStandaloneHTML() {
+      // Asegurar que los últimos datos escritos en el editor se incluyan
+      if (!document.getElementById('editor-modal').classList.contains('hidden')) {
+        saveFromEditor();
+      }
+
+      const cloneDoc = document.documentElement.cloneNode(true);
+      // Limpiar estados transitorios antes de serializar
+      const toastEl = cloneDoc.querySelector('#toast');
+      if (toastEl) toastEl.classList.add('opacity-0');
+      const modalEl = cloneDoc.querySelector('#editor-modal');
+      if (modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      }
+
+      // Inyectar script con el estado personalizado actual
+      const stateScript = document.createElement('script');
+      stateScript.textContent = `window.__EMBEDDED_ANNIVERSARY_STATE__ = ${JSON.stringify(appState)};`;
+      cloneDoc.querySelector('head').prepend(stateScript);
+
+      const htmlContent = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("Descargado como 'index.html' listo para subir");
+    }
+
+    /* =====================================================================
+       UTILIDAD DE NOTIFICACIÓN TOAST
+       ===================================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+      updateCountdown();
+    });
+  </script>
+</body>
+</html>
