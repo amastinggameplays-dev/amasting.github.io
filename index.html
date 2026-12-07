@@ -68,14 +68,12 @@
   </script>
 
   <style>
-    /* Estilos personalizados para texturas, carta interactiva y partículas */
     body {
       background-color: #FDFBF7;
       color: #27113D;
       overflow-x: hidden;
     }
 
-    /* Fondo sutil con textura orgánica y degradados románticos */
     .hero-gradient {
       background: radial-gradient(circle at 20% 20%, rgba(112, 59, 163, 0.14) 0%, transparent 45%),
                   radial-gradient(circle at 80% 30%, rgba(217, 182, 90, 0.16) 0%, transparent 50%),
@@ -90,7 +88,6 @@
       border: 1px solid rgba(217, 182, 90, 0.35);
     }
 
-    /* Polaroid estilo editorial */
     .polaroid {
       background: #FFFFFF;
       padding: 14px 14px 38px 14px;
@@ -103,23 +100,6 @@
       z-index: 20;
     }
 
-    /* Sobre de carta interactivo */
-    .envelope-wrapper {
-      perspective: 1200px;
-    }
-    .envelope-flap {
-      transform-origin: top;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s 0.35s;
-    }
-    .envelope-open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 0;
-    }
-    .letter-paper {
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    }
-
-    /* Barra de desplazamiento elegante */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -134,7 +114,6 @@
       background: #703BA3;
     }
 
-    /* Canvas de lluvia de flores y corazones */
     #celebration-canvas {
       position: fixed;
       inset: 0;
@@ -145,10 +124,8 @@
 </head>
 <body class="font-sans antialiased selection:bg-plum-200 selection:text-plum-950">
 
-  <!-- Canvas flotante para confeti, tulipanes y corazones -->
   <canvas id="celebration-canvas"></canvas>
 
-  <!-- Notificación Toast (sin alert) -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
     <div class="bg-plum-900 text-cream-50 px-5 py-3 rounded-full shadow-xl border border-gold-400/40 text-sm font-medium flex items-center gap-2.5">
       <span class="text-gold-300">✦</span>
@@ -158,11 +135,9 @@
 
   <!-- Barra superior flotante minimalista -->
   <header class="fixed top-0 inset-x-0 z-40 px-4 py-3 sm:px-8 flex items-center justify-between pointer-events-none">
-    <!-- Botón Reproductor de Música -->
     <div class="pointer-events-auto flex items-center gap-2">
       <button id="music-toggle" onclick="toggleMusic()" class="glass-card px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2.5 text-plum-900 text-xs sm:text-sm font-medium group">
         <span id="music-icon" class="w-6 h-6 rounded-full bg-plum-800 text-gold-300 flex items-center justify-center transition-transform group-hover:scale-110">
-          <!-- Icono Play -->
           <svg id="icon-play" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
         </span>
@@ -175,7 +150,6 @@
       </button>
     </div>
 
-    <!-- Botón Discreto de Personalización / Edición -->
     <div class="pointer-events-auto flex items-center gap-2">
       <button onclick="openEditor()" title="Personalizar página" class="glass-card px-3.5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-plum-900 text-xs sm:text-sm font-medium hover:bg-white">
         <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -186,18 +160,12 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       1. HERO SECTION / PANTALLA DE BIENVENIDA
-  ========================================================== -->
+  <!-- 1. HERO SECTION -->
   <section class="relative min-h-screen hero-gradient flex flex-col items-center justify-center px-4 sm:px-8 pt-20 pb-16 overflow-hidden">
-    
-    <!-- Decoraciones Florales SVG Flotantes (Tulipanes y Gerberas en tonos morados, lilas y cálidos) -->
-    <!-- Tulipán Superior Izquierdo -->
     <div class="absolute -top-6 -left-6 sm:top-8 sm:left-8 w-36 sm:w-56 opacity-85 pointer-events-none animate-float-slow">
       <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M100 110 C98 155, 92 185, 88 215" stroke="#5B7A5E" stroke-width="4" stroke-linecap="round"/>
         <path d="M95 165 C65 150, 48 125, 58 105 C75 120, 88 140, 95 165Z" fill="#739476" opacity="0.85"/>
-        <!-- Pétalos Tulipán Morado y Lila -->
         <path d="M100 30 C72 52, 65 92, 100 115 C135 92, 128 52, 100 30Z" fill="#703BA3"/>
         <path d="M72 44 C52 68, 60 105, 100 115 C85 88, 82 62, 72 44Z" fill="#9D6BCE"/>
         <path d="M128 44 C148 68, 140 105, 100 115 C115 88, 118 62, 128 44Z" fill="#552980"/>
@@ -205,11 +173,9 @@
       </svg>
     </div>
 
-    <!-- Gerbera Cálida / Lila Superior Derecha -->
     <div class="absolute -top-4 -right-8 sm:top-10 sm:right-10 w-40 sm:w-60 opacity-85 pointer-events-none animate-float-delayed">
       <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(110, 110)">
-          <!-- Pétalos externos Gerbera -->
           <g fill="#C896E8" opacity="0.8">
             <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(0)"/>
             <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(30)"/>
@@ -224,7 +190,6 @@
             <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(300)"/>
             <ellipse cx="0" cy="-58" rx="11" ry="34" transform="rotate(330)"/>
           </g>
-          <!-- Pétalos internos cálidos -->
           <g fill="#E8B89A" opacity="0.85">
             <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(15)"/>
             <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(45)"/>
@@ -239,14 +204,12 @@
             <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(315)"/>
             <ellipse cx="0" cy="-42" rx="8" ry="24" transform="rotate(345)"/>
           </g>
-          <!-- Centro dorado/ciruela -->
           <circle cx="0" cy="0" r="20" fill="#3C1B5C"/>
           <circle cx="0" cy="0" r="12" fill="#D9B65A"/>
         </g>
       </svg>
     </div>
 
-    <!-- Ramo sutil inferior izquierdo -->
     <div class="hidden md:block absolute bottom-6 left-10 w-44 opacity-80 pointer-events-none animate-sway">
       <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M90 95 L90 175" stroke="#5B7A5E" stroke-width="3.5" stroke-linecap="round"/>
@@ -257,11 +220,10 @@
       </svg>
     </div>
 
-    <!-- Contenido Central del Hero -->
     <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-plum-100/90 border border-gold-400/40 text-plum-800 text-xs sm:text-sm font-medium tracking-widest uppercase shadow-sm">
         <span class="text-gold-600">✦</span>
-        <span id="display-badge">365 Días de Amor</span>
+        <span id="display-badge">Nuestro Aniversario</span>
         <span class="text-gold-600">✦</span>
       </div>
 
@@ -270,13 +232,13 @@
       </h1>
 
       <p id="display-couple-names" class="font-serif italic text-2xl sm:text-4xl text-plum-700">
-        Sofía &amp; Mateo
+        Alex &amp; Hannia
       </p>
 
       <div class="flex items-center justify-center gap-3 text-gold-600">
         <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold-400"></span>
         <span id="display-start-date-text" class="font-lora text-sm sm:text-base tracking-wide text-plum-800">
-          Desde el 6 de Diciembre, 2025
+          Cada momento contigo es especial
         </span>
         <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
       </div>
@@ -296,9 +258,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       2. CONTADOR EN TIEMPO REAL ("Llevamos juntos...")
-  ========================================================== -->
+  <!-- 2. CONTADOR EN TIEMPO REAL -->
   <section id="contador" class="py-20 sm:py-28 px-4 sm:px-8 bg-cream-100/70 border-y border-gold-400/20 relative">
     <div class="max-w-4xl mx-auto text-center">
       <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Cada segundo cuenta</span>
@@ -307,7 +267,6 @@
         El tiempo pasa volando cuando estoy contigo, pero cada instante a tu lado se queda grabado para siempre.
       </p>
 
-      <!-- Tarjetas de Tiempo -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
         <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm border border-gold-400/30 flex flex-col items-center justify-center">
           <span id="count-days" class="font-serif text-4xl sm:text-6xl font-bold text-plum-900 tabular-nums">365</span>
@@ -333,49 +292,36 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       3. LÍNEA DEL TIEMPO / GALERÍA DE RECUERDOS ("Nuestros Momentos")
-  ========================================================== -->
+  <!-- 3. GALERÍA DE RECUERDOS -->
   <section id="momentos" class="py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-16">
       <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Álbum de Recuerdos</span>
       <h2 class="font-serif text-3xl sm:text-5xl text-plum-950 mt-2 mb-4">Nuestros Momentos</h2>
       <p class="font-lora text-plum-800/80 text-sm sm:text-base">
-        Pequeñas postales de este primer capítulo juntos. Puedes cambiar cualquier foto directamente haciendo clic sobre ella o desde el botón de personalizar.
+        Pequeñas postales de este capítulo juntos.
       </p>
     </div>
 
-    <!-- Grid de Polaroids -->
-    <div id="moments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-start">
-      <!-- Las tarjetas se renderizan dinámicamente con JS para permitir edición fluida -->
-    </div>
+    <div id="moments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-start"></div>
   </section>
 
-  <!-- =========================================================
-       4. CARTA DE ANIVERSARIO INTERACTIVA Y BOTÓN SORPRESA
-  ========================================================== -->
+  <!-- 4. CARTA DE ANIVERSARIO INTERACTIVA Y BOTÓN SORPRESA -->
   <section id="carta" class="py-20 sm:py-28 px-4 sm:px-8 bg-gradient-to-b from-cream-50 via-plum-100/60 to-cream-100 border-t border-gold-400/20 relative overflow-hidden">
     <div class="max-w-3xl mx-auto text-center">
       <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Para ti, con todo mi corazón</span>
       <h2 class="font-serif text-3xl sm:text-5xl text-plum-950 mt-2 mb-4">Una Carta Para Ti</h2>
       <p class="font-lora text-plum-800/80 text-sm sm:text-base mb-10">
-        Toca el sobre para abrirlo y leer lo que siento por ti en nuestro primer aniversario.
+        Toca el sobre para abrirlo y leer lo que siento por ti en nuestro aniversario.
       </p>
 
-      <!-- Sobre Interactivo -->
       <div id="envelope-container" class="envelope-wrapper max-w-xl mx-auto">
-        <!-- Vista Cerrada del Sobre -->
         <div id="envelope-closed" onclick="openLetter()" class="cursor-pointer group relative mx-auto w-full max-w-md aspect-[16/10] bg-gradient-to-br from-plum-900 via-plum-800 to-plum-950 rounded-2xl shadow-2xl border border-gold-400/40 flex flex-col items-center justify-center p-6 transition-transform duration-500 hover:scale-[1.02]">
-          <!-- Líneas decorativas del sobre -->
           <div class="absolute inset-3 border border-gold-400/25 rounded-xl pointer-events-none"></div>
-          
-          <!-- Solapa triangular superior -->
           <svg class="absolute top-0 inset-x-0 w-full h-1/2 text-plum-950/60 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 50">
             <polygon points="0,0 100,0 50,48" fill="currentColor" />
             <polyline points="0,0 50,48 100,0" fill="none" stroke="#D9B65A" stroke-width="0.6" stroke-opacity="0.5"/>
           </svg>
 
-          <!-- Sello de lacre dorado con tulipán/corazón -->
           <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-gold-600 via-gold-400 to-gold-300 shadow-lg flex items-center justify-center border-2 border-cream-50/40 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-8 h-8 text-plum-950" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -386,18 +332,15 @@
             Toca para abrir tu carta
           </p>
           <span class="relative z-10 text-gold-300/80 text-xs mt-1 tracking-widest uppercase">
-            Edición Especial • 1 Año
+            Edición Especial • Aniversario
           </span>
         </div>
 
-        <!-- Vista Abierta de la Carta (Papel Editorial) -->
         <div id="letter-opened" class="hidden text-left bg-cream-50 rounded-3xl p-7 sm:p-12 shadow-2xl border border-gold-400/40 relative">
-          <!-- Botón cerrar carta -->
           <button onclick="closeLetter()" class="absolute top-5 right-5 text-xs text-plum-700/60 hover:text-plum-900 flex items-center gap-1 px-3 py-1 rounded-full bg-cream-100">
             <span>Cerrar sobre</span>
           </button>
 
-          <!-- Detalle floral esquina -->
           <div class="w-12 h-12 mb-4 text-plum-700">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M32 10 C20 20, 18 36, 32 46 C46 36, 44 20, 32 10Z" fill="#703BA3"/>
@@ -412,11 +355,9 @@
           </p>
 
           <div id="display-letter-body" class="font-lora text-plum-950/90 text-base sm:text-lg leading-relaxed space-y-4 whitespace-pre-line">
-            Parece increíble que ya haya pasado un año desde que comenzó esta historia juntos. Durante estos 365 días he descubierto que mi lugar favorito en el mundo no es un sitio en el mapa, sino cualquier rincón donde estés tú.
+            Parece increíble cuánto hemos compartido y construido juntos. En cada instante a tu lado he descubierto que mi lugar favorito en el mundo es cualquier rincón donde estés tú.
 
-Gracias por tu paciencia, por tu risa contagiosa, por abrazarme en los días difíciles y por celebrar conmigo cada pequeño logro. Cada día a tu lado me confirma lo afortunado que soy de tenerte.
-
-Por este primer año y por todos los que nos faltan por escribir juntos. Te amo muchísimo.
+Gracias por tu cariño, por tu risa, por acompañarme y por hacer que cada día valga la pena. Por este aniversario y por todos los momentos que nos faltan por vivir juntos. Te amo muchísimo.
           </div>
 
           <div class="mt-8 pt-6 border-t border-gold-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -427,7 +368,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
               </p>
             </div>
 
-            <!-- Botón Final de Sorpresa -->
             <button onclick="triggerSurprise()" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-plum-900 via-plum-800 to-plum-900 text-gold-300 font-medium text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 border border-gold-400/40">
               <span>Haz clic para una sorpresa</span>
               <span class="text-lg">✨</span>
@@ -436,7 +376,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
         </div>
       </div>
 
-      <!-- Botón Sorpresa también visible debajo del sobre por si quieren pulsarlo directo -->
       <div id="external-surprise-btn" class="mt-10">
         <button onclick="triggerSurprise()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-plum-900 border border-gold-400/50 shadow-md hover:shadow-lg hover:bg-cream-50 transition-all text-sm sm:text-base font-medium">
           <span>✨</span>
@@ -447,18 +386,14 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
     </div>
   </section>
 
-  <!-- Footer minimalista -->
   <footer class="py-10 px-4 text-center bg-plum-950 text-cream-200/80 text-xs sm:text-sm">
-    <p class="font-serif italic text-base text-gold-300 mb-1" id="footer-names">Sofía &amp; Mateo</p>
-    <p>Hecho con amor para celebrar nuestro primer aniversario • 1 Año Juntos</p>
+    <p class="font-serif italic text-base text-gold-300 mb-1" id="footer-names">Alex &amp; Hannia</p>
+    <p>Hecho con amor para celebrar nuestro aniversario</p>
   </footer>
 
-  <!-- =========================================================
-       5. MODAL / PANEL DE EDICIÓN Y PERSONALIZACIÓN RÁPIDA
-  ========================================================== -->
+  <!-- MODAL DE PERSONALIZACIÓN -->
   <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-950/70 backdrop-blur-sm">
     <div class="bg-cream-50 w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-gold-400/40 flex flex-col overflow-hidden">
-      <!-- Cabecera del Modal -->
       <div class="px-6 py-4 bg-plum-900 text-cream-50 flex items-center justify-between">
         <div>
           <h3 class="font-serif text-xl font-semibold">Personalizar Página</h3>
@@ -469,10 +404,7 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
         </button>
       </div>
 
-      <!-- Cuerpo con Scroll del Formulario -->
       <div class="p-6 overflow-y-auto space-y-6 text-sm">
-        
-        <!-- Sección 1: Datos Principales -->
         <div class="space-y-4">
           <h4 class="font-serif text-lg text-plum-900 border-b border-gold-400/30 pb-1">1. Portada y Fecha de Aniversario</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -490,7 +422,7 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-plum-800 mb-1">Texto de Fecha Visible</label>
-              <input id="input-date-label" type="text" placeholder="Ej: Desde el 6 de Diciembre, 2025" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600" />
+              <input id="input-date-label" type="text" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white focus:outline-none focus:border-plum-600" />
             </div>
           </div>
           <div>
@@ -499,10 +431,8 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
           </div>
         </div>
 
-        <!-- Sección 2: Música Personalizada -->
         <div class="space-y-3">
           <h4 class="font-serif text-lg text-plum-900 border-b border-gold-400/30 pb-1">2. Música de Fondo</h4>
-          <p class="text-xs text-plum-800/80">Por defecto suena una melodía suave generada automáticamente. Si prefieres, sube su canción especial (MP3/M4A/WAV):</p>
           <div class="flex flex-wrap items-center gap-3">
             <label class="cursor-pointer px-4 py-2 rounded-xl bg-plum-100 hover:bg-plum-200 text-plum-900 font-medium text-xs transition">
               <span>Subir canción desde mi dispositivo</span>
@@ -515,18 +445,14 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
           </div>
         </div>
 
-        <!-- Sección 3: Fotos y Recuerdos -->
         <div class="space-y-4">
           <div class="flex items-center justify-between border-b border-gold-400/30 pb-1">
             <h4 class="font-serif text-lg text-plum-900">3. Nuestros Momentos (Fotos y Textos)</h4>
             <button onclick="addNewMoment()" class="text-xs px-3 py-1 rounded-full bg-plum-800 text-cream-50 hover:bg-plum-700">+ Añadir foto</button>
           </div>
-          <div id="editor-moments-list" class="space-y-4">
-            <!-- Inputs dinámicos de momentos -->
-          </div>
+          <div id="editor-moments-list" class="space-y-4"></div>
         </div>
 
-        <!-- Sección 4: Carta de Aniversario -->
         <div class="space-y-3">
           <h4 class="font-serif text-lg text-plum-900 border-b border-gold-400/30 pb-1">4. Carta de Aniversario</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -544,91 +470,71 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
             <textarea id="input-letter-body" rows="5" class="w-full px-3.5 py-2 rounded-xl border border-plum-200 bg-white"></textarea>
           </div>
         </div>
-
       </div>
 
-      <!-- Pie del Modal con botones de Guardar y Exportar HTML -->
-      <div class="px-6 py-4 bg-cream-100 border-t border-gold-400/30 flex flex-wrap items-center justify-between gap-3">
-        <button onclick="exportStandaloneHTML()" class="px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-plum-950 font-medium text-xs sm:text-sm border border-gold-500/40 flex items-center gap-2 transition" title="Descarga un archivo HTML con todos tus textos y fotos listos para subir a GitHub Pages">
-          <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span>Descargar HTML listo (GitHub Pages)</span>
+      <div class="px-6 py-4 bg-cream-100 border-t border-gold-400/30 flex flex-wrap items-center justify-end gap-2">
+        <button onclick="resetDefaults()" class="px-3.5 py-2.5 rounded-xl text-xs text-plum-700 hover:bg-white transition">
+          Restaurar
         </button>
-
-        <div class="flex items-center gap-2 ml-auto">
-          <button onclick="resetDefaults()" class="px-3.5 py-2.5 rounded-xl text-xs text-plum-700 hover:bg-white transition">
-            Restaurar
-          </button>
-          <button onclick="saveFromEditor()" class="px-6 py-2.5 rounded-xl bg-plum-900 text-cream-50 font-medium text-xs sm:text-sm hover:bg-plum-800 shadow-md transition">
-            Guardar Cambios
-          </button>
-        </div>
+        <button onclick="saveFromEditor()" class="px-6 py-2.5 rounded-xl bg-plum-900 text-cream-50 font-medium text-xs sm:text-sm hover:bg-plum-800 shadow-md transition">
+          Guardar Cambios
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Input oculto para subir foto directamente al hacer clic en una Polaroid -->
   <input type="file" id="quick-photo-input" accept="image/*" class="hidden" onchange="handleQuickPhotoChange(event)" />
   <audio id="custom-audio-player" loop class="hidden"></audio>
 
   <script>
-    /* =====================================================================
-       ESTADO INICIAL Y CONFIGURACIÓN POR DEFECTO
-       ===================================================================== */
-    // Calculamos una fecha de hace exactamente 1 año por defecto
     const oneYearAgo = new Date();
     oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
     const defaultISO = oneYearAgo.toISOString().slice(0, 16);
 
     const DEFAULT_STATE = {
       heroTitle: "Feliz Primer Aniversario",
-      coupleNames: "Sofía & Mateo",
+      coupleNames: "Alex & Hannia",
       startDate: defaultISO,
-      dateLabel: "365 días desde que dijimos sí",
+      dateLabel: "Cada momento contigo es especial",
       heroSubtitle: "Un año lleno de risas compartidas, miradas cómplices y momentos que se convirtieron en mis recuerdos favoritos.",
       letterSalutation: "Mi amor,",
-      letterBody: "Parece increíble que ya haya pasado un año desde que comenzó esta historia juntos. Durante estos 365 días he descubierto que mi lugar favorito en el mundo no es un sitio en el mapa, sino cualquier rincón donde estés tú.\n\nGracias por tu paciencia, por tu risa contagiosa, por abrazarme en los días difíciles y por celebrar conmigo cada pequeño logro. Cada día a tu lado me confirma lo afortunado que soy de tenerte.\n\nPor este primer año y por todos los que nos faltan por escribir juntos. Te amo muchísimo.",
+      letterBody: "Parece increíble cuánto hemos compartido y construido juntos. En cada instante a tu lado he descubierto que mi lugar favorito en el mundo es cualquier rincón donde estés tú.\n\nGracias por tu cariño, por tu risa, por acompañarme y por hacer que cada día valga la pena. Por este aniversario y por todos los momentos que nos faltan por vivir juntos. Te amo muchísimo.",
       letterSignature: "Con todo mi corazón, tuyo siempre ♥",
       moments: [
         {
           id: 1,
-          title: "Nuestra Primera Cita",
-          date: "El comienzo de todo",
-          caption: "Ese día los nervios desaparecieron en cuanto te vi sonreír. No quería que terminara nunca.",
-          image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+          title: "Juntos Siempre",
+          date: "Nuestro Recuerdo #1",
+          caption: "Cada sonrisa contigo hace que cualquier día se sienta especial.",
+          image: "./foto1.jpg",
           rotation: "-2deg"
         },
         {
           id: 2,
-          title: "Atardeceres Contigo",
-          date: "Nuestros paseos",
-          caption: "Cualquier lugar se vuelve mágico cuando vamos de la mano hablando de nuestros sueños.",
-          image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+          title: "Cerquita de Ti",
+          date: "Nuestro Recuerdo #2",
+          caption: "Mi lugar favorito siempre es estar a tu lado.",
+          image: "./foto2.jpg",
           rotation: "1.5deg"
         },
         {
           id: 3,
-          title: "Risas Inolvidables",
-          date: "Momentos favoritos",
-          caption: "Por todas esas veces que nos reímos hasta que nos dolió el estómago por cualquier tontería.",
-          image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+          title: "Pequeños Detalles",
+          date: "Nuestro Recuerdo #3",
+          caption: "Hasta los momentos más sencillos se vuelven inolvidables contigo.",
+          image: "./foto3.jpg",
           rotation: "-1.5deg"
         }
       ]
     };
 
-    // Estado activo (se carga desde localStorage si existe o desde datos embebidos al exportar)
+    const STORAGE_KEY = 'anniversary_v2_state';
     let appState = loadInitialState();
     let quickPhotoTargetIndex = null;
 
     function loadInitialState() {
-      // Si el HTML fue exportado con estado embebido, usarlo como prioridad
-      if (window.__EMBEDDED_ANNIVERSARY_STATE__) {
-        return window.__EMBEDDED_ANNIVERSARY_STATE__;
-      }
       try {
-        const saved = localStorage.getItem('anniversary_v1_state');
+        const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           return { ...DEFAULT_STATE, ...JSON.parse(saved) };
         }
@@ -640,15 +546,12 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
 
     function saveStateToStorage() {
       try {
-        localStorage.setItem('anniversary_v1_state', JSON.stringify(appState));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        showToast("Nota: Fotos muy pesadas pueden no guardarse en caché, usa 'Descargar HTML'");
+        showToast("No se pudo guardar en caché local");
       }
     }
 
-    /* =====================================================================
-       RENDERIZADO DE LA INTERFAZ
-       ===================================================================== */
     function renderApp() {
       document.getElementById('display-hero-title').textContent = appState.heroTitle;
       document.getElementById('display-couple-names').textContent = appState.coupleNames;
@@ -699,9 +602,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       }[m]));
     }
 
-    /* =====================================================================
-       CONTADOR EN TIEMPO REAL
-       ===================================================================== */
     function updateCountdown() {
       const start = new Date(appState.startDate).getTime();
       const now = Date.now();
@@ -726,14 +626,10 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
 
     setInterval(updateCountdown, 1000);
 
-    /* =====================================================================
-       CARTA INTERACTIVA
-       ===================================================================== */
     function openLetter() {
       document.getElementById('envelope-closed').classList.add('hidden');
       const opened = document.getElementById('letter-opened');
       opened.classList.remove('hidden');
-      opened.classList.add('animate-fade-in');
       document.getElementById('external-surprise-btn').classList.add('hidden');
     }
 
@@ -743,20 +639,16 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       document.getElementById('external-surprise-btn').classList.remove('hidden');
     }
 
-    /* =====================================================================
-       REPRODUCTOR DE MÚSICA (SINTETIZADOR WEB AUDIO + AUDIO PERSONALIZADO)
-       ===================================================================== */
     let isPlaying = false;
     let audioCtx = null;
     let synthInterval = null;
     let useCustomAudio = false;
 
-    // Progresión romántica suave en arpegios (Fmaj7 - Em7 - Dm7 - Cmaj7)
     const chords = [
-      [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
-      [164.81, 196.00, 246.94, 293.66, 392.00], // Em7
-      [146.83, 174.61, 220.00, 261.63, 329.63], // Dm9
-      [130.81, 196.00, 246.94, 293.66, 329.63]  // Cmaj9
+      [174.61, 220.00, 261.63, 329.63, 392.00],
+      [164.81, 196.00, 246.94, 293.66, 392.00],
+      [146.83, 174.61, 220.00, 261.63, 329.63],
+      [130.81, 196.00, 246.94, 293.66, 329.63]
     ];
     let chordStep = 0;
     let noteStep = 0;
@@ -771,7 +663,7 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       osc.type = 'sine';
       osc2.type = 'triangle';
       osc.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 2, now); // octava sutil
+      osc2.frequency.setValueAtTime(freq * 2, now);
 
       const subGain = audioCtx.createGain();
       subGain.gain.setValueAtTime(0.08, now);
@@ -815,7 +707,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
         if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
-        // Tocar primera nota inmediatamente
         triggerNextArpeggioNote();
         synthInterval = setInterval(triggerNextArpeggioNote, 650);
         setMusicUI(true);
@@ -869,9 +760,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       showToast("Melodía romántica restaurada");
     }
 
-    /* =====================================================================
-       LLUVIA DE CORAZONES, TULIPANES Y CONFETI (BOTÓN SORPRESA)
-       ===================================================================== */
     const canvas = document.getElementById('celebration-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -885,7 +773,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
     resizeCanvas();
 
     function triggerSurprise() {
-      // Si la música no está sonando, la encendemos suavemente como detalle extra
       if (!isPlaying) {
         toggleMusic();
       }
@@ -910,7 +797,7 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
         });
       }
 
-      showToast("¡Feliz Primer Aniversario! Te amo infinito 💜");
+      showToast("¡Feliz Aniversario! Te amo infinito 💜");
 
       if (!animationId) {
         animateParticles();
@@ -961,9 +848,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       }
     }
 
-    /* =====================================================================
-       SUBIDA RÁPIDA DE FOTOS (COMPRESIÓN AUTOMÁTICA PARA FLUIDEZ)
-       ===================================================================== */
     function compressImage(file, maxWidth = 900, quality = 0.82) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1002,9 +886,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       e.target.value = '';
     }
 
-    /* =====================================================================
-       PANEL DE EDICIÓN / PERSONALIZACIÓN COMPLETO
-       ===================================================================== */
     function openEditor() {
       document.getElementById('input-hero-title').value = appState.heroTitle;
       document.getElementById('input-couple-names').value = appState.coupleNames;
@@ -1052,7 +933,7 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
             <input id="edit-m-title-${idx}" type="text" value="${escapeHtml(m.title)}" placeholder="Título del momento" class="px-3 py-1.5 rounded-lg border border-plum-200 text-xs" />
             <input id="edit-m-date-${idx}" type="text" value="${escapeHtml(m.date)}" placeholder="Etiqueta o fecha" class="px-3 py-1.5 rounded-lg border border-plum-200 text-xs" />
           </div>
-          <textarea id="edit-m-caption-${idx}" rows="2" placeholder="Descripción..." class="w-full px-3 py-1.5 rounded-lg border border-plum-200 text-xs">${escapeHtml(m.caption)}</textarea>
+          <textarea id="edit-m-caption-${idx}" rows="2" placeholder="Descripción..." class="w-full px-3.5 py-1.5 rounded-lg border border-plum-200 text-xs">${escapeHtml(m.caption)}</textarea>
         `;
         list.appendChild(item);
       });
@@ -1071,9 +952,9 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       appState.moments.push({
         id: Date.now(),
         title: "Un Nuevo Recuerdo",
-        date: "Nuestro Primer Año",
+        date: "Nuestro Aniversario",
         caption: "Otro momento especial que guardo para siempre en mi corazón.",
-        image: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80",
+        image: "./foto1.jpg",
         rotation: appState.moments.length % 2 === 0 ? "-1.5deg" : "1.5deg"
       });
       renderEditorMoments();
@@ -1116,8 +997,7 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
     }
 
     function resetDefaults() {
-      localStorage.removeItem('anniversary_v1_state');
-      window.__EMBEDDED_ANNIVERSARY_STATE__ = null;
+      localStorage.removeItem(STORAGE_KEY);
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       renderApp();
       updateCountdown();
@@ -1125,48 +1005,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       showToast("Valores originales restaurados");
     }
 
-    /* =====================================================================
-       EXPORTAR HTML AUTÓNOMO LISTO PARA GITHUB PAGES
-       ===================================================================== */
-    function exportStandaloneHTML() {
-      // Asegurar que los últimos datos escritos en el editor se incluyan
-      if (!document.getElementById('editor-modal').classList.contains('hidden')) {
-        saveFromEditor();
-      }
-
-      const cloneDoc = document.documentElement.cloneNode(true);
-      // Limpiar estados transitorios antes de serializar
-      const toastEl = cloneDoc.querySelector('#toast');
-      if (toastEl) toastEl.classList.add('opacity-0');
-      const modalEl = cloneDoc.querySelector('#editor-modal');
-      if (modalEl) {
-        modalEl.classList.add('hidden');
-        modalEl.classList.remove('flex');
-      }
-
-      // Inyectar script con el estado personalizado actual
-      const stateScript = document.createElement('script');
-      stateScript.textContent = `window.__EMBEDDED_ANNIVERSARY_STATE__ = ${JSON.stringify(appState)};`;
-      cloneDoc.querySelector('head').prepend(stateScript);
-
-      const htmlContent = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      showToast("Descargado como 'index.html' listo para subir");
-    }
-
-    /* =====================================================================
-       UTILIDAD DE NOTIFICACIÓN TOAST
-       ===================================================================== */
     let toastTimeout = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1181,7 +1019,6 @@ Por este primer año y por todos los que nos faltan por escribir juntos. Te amo 
       }, 3200);
     }
 
-    // Inicialización al cargar la página
     window.addEventListener('DOMContentLoaded', () => {
       renderApp();
       updateCountdown();
